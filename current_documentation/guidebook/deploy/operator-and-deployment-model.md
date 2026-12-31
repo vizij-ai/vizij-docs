@@ -112,29 +112,11 @@ That is the practical deployment model.
 
 ## Current Operational Facts
 
-Important operational facts from the current standalone app:
-
-1. the default endpoint is `ws://127.0.0.1:9000`,
-2. the server currently binds to `0.0.0.0`,
-3. the built-in web control panel is served on the same port,
-4. the control panel behaves like a regular WebSocket client,
-5. the connection manager enforces one active client at a time.
-
-This is why deployment is not just about rendering. The runtime has to expose a believable control surface for an operator.
+Use the same host for the first check. The default WebSocket endpoint is `ws://127.0.0.1:9000`. The optional control panel shares that port. Check the installed build before planning access from another machine. A face running its own animation can continue without an operator.
 
 ## Path Contract At The Deployment Boundary
 
-Keep these two strings separate when you validate or debug the standalone endpoint:
-
-| What you are looking at | Example | Trust it for |
-| --- | --- | --- |
-| runtime path | `rig/{faceId}/standard/vizij/left_eye/pos/x` | internal runtime reasoning and bundle-to-renderer diagnostics |
-| deployment slot | `standard/vizij/left_eye/pos/x` | external client writes and operator-facing control |
-
-The practical rule is simple:
-
-1. copy deployment slots from the endpoint when writing through WebSocket or the built-in panel,
-2. use the full runtime path when you are inspecting runtime internals.
+In the desktop preview, the shell accepts a mapped input such as `standard/ros4hri/expression/name`. Its IPC channel forwards the expression to the current page. The page resolves the weight using its own face namespace. On web main at `63980434`, the page does not receive that update. Choose native `vizij` for direct access to the displayed face's listed writable keys.
 
 ## Recommended First Deployment Choice
 
@@ -157,7 +139,7 @@ Use this before you jump into deeper topology pages:
 
 ## Slot-Centric Thinking
 
-In the standalone deployment model, think in deployment slots at the operator boundary:
+For previous hosts that actually advertise a slot API, the following slot model and panel features apply. Skip these two sections when using the mapped desktop preview.
 
 1. the deployment surface exposes controllable paths,
 2. those paths are synchronized into the backend,
@@ -212,7 +194,7 @@ Use these when you need the current implementation truth:
 
 1. `vizij-web/apps/vizij-standalone/README.md`
 2. `vizij-web/apps/vizij-standalone/src/App.tsx`
-3. `vizij-web/apps/vizij-standalone/src/hooks/useWebSocketSync.ts`
+3. `vizij-web/apps/vizij-standalone/src/face.ts`
 4. `vizij-web/apps/vizij-standalone/src-tauri/src/lib.rs`
 5. `vizij-web/apps/vizij-standalone/src-tauri/src/connection_manager.rs`
 6. `vizij-web/apps/vizij-standalone/src/hooks/aroraWsProtocol.ts` (app-local protocol types; formerly `@vizij/arora-types`)

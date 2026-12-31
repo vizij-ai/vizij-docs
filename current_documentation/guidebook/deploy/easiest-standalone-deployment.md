@@ -118,99 +118,27 @@ Unless disabled, the built-in browser control panel is served on the same port o
 http://127.0.0.1:9000
 ```
 
-The server binds to `0.0.0.0`, so the control panel is also reachable from any device on the same network. If you want to drive the face from a phone or another machine, open:
-
-```text
-http://<machine-ip>:9000
-```
-
-No extra tooling or installation required on the controlling device.
-
-What to confirm:
-
-1. the app surfaces the port or connection state clearly
-2. the runtime is ready before you expect remote or browser-side control to work
-3. the browser control panel is reachable from a phone or another machine on the same network
-
-This is the maintained current truth for the first deployment route. Only expose the port on trusted networks — the server does not restrict access beyond the Arora exclusive-client policy.
+Start on the same machine. Check the bind address and access rules of your installed version before considering any networked operator. A successful connection establishes transport only.
 
 ### 4. Prove that operator control reaches the face
 
-Use the built-in control panel, a phone on the same network, or another same-host client to drive one visible change.
+The desktop preview routes mapped inputs to the active face. On web main at `63980434`, the port controls a separate device. Use the page buttons for local expressions on that version. For remote control of a displayed face, use native `vizij` or evaluate the preview separately.
 
-Expected result:
+On the preview, try Happy from the page and return to neutral. Send this message through the local WebSocket on a face with a Happy mapping.
 
-1. the client can connect to the standalone endpoint
-2. the face responds to control input
-3. the runtime remains healthy while the control path is active
+```json
+{"type":"write_values","values":{"standard/ros4hri/expression/name":{"str":"happy"},"standard/ros4hri/expression/arousal":{"f32":1}}}
+```
 
-At that point, the app has crossed from `demo-shaped` to `deployment-shaped`.
+Check the expression visibly changes. Repeat with the name `neutral`. If the page moves but the port does nothing, confirm the shell version. If neither moves, inspect the rig's expression mapping. For older Hugo or Quori files, use the preview's matching controls only if offered.
 
 ### 5. Inspect the code layers that make deployment work
 
-Open:
+In `vizij-web/apps/vizij-standalone`, `src/App.tsx` owns the page, `src/face.ts` controls the runtime, and `src-tauri/src/lib.rs` starts the endpoint. The preview also includes `src-tauri/src/display.rs` and `src/display.ts` for the channel between the two.
 
-1. `vizij-web/apps/vizij-standalone/README.md`
-2. `vizij-web/apps/vizij-standalone/src/App.tsx`
-3. `vizij-web/apps/vizij-standalone/src/hooks/useWebSocketSync.ts`
-4. `vizij-web/apps/vizij-standalone/src-tauri/src/lib.rs`
+## Optional speech
 
-What each layer owns:
-
-1. `App.tsx` mounts the runtime-react surface in the desktop shell
-2. `useWebSocketSync.ts` bridges runtime inputs and transport state
-3. `src-tauri/src/lib.rs` owns the CLI flags and endpoint startup
-
-That separation is why this is a deployment surface and not just a richer player app.
-
-## Persisting Speech Keys with .env
-
-Passing `--deepgram-key`, `--openai-key`, and `--api-url` on every launch is tedious. The standalone app reads those values from a `.env` file in `src-tauri/` that Tauri loads automatically at dev and build time.
-
-### Where the file lives
-
-```text
-apps/vizij-standalone/src-tauri/.env
-```
-
-Copy the provided example to get started:
-
-```bash
-cp apps/vizij-standalone/src-tauri/.env.example apps/vizij-standalone/src-tauri/.env
-```
-
-Then fill in your keys:
-
-```env
-VITE_API_URL="https://us-central1-semio-vizij.cloudfunctions.net/api"
-VITE_DEEPGRAM_API_KEY=your_deepgram_key_here
-VITE_OPENAI_API_KEY=your_openai_key_here
-```
-
-### What each variable does
-
-| Variable | Purpose |
-| --- | --- |
-| `VITE_API_URL` | TTS API base URL. Defaults to the hosted Semio endpoint. Override for a local TTS server. |
-| `VITE_DEEPGRAM_API_KEY` | Deepgram STT key. Required for microphone input when speech is enabled. |
-| `VITE_OPENAI_API_KEY` | OpenAI key. Required for `conversation` speech mode. |
-
-The `VITE_` prefix is required. Tauri forwards those variables to the Vite frontend where the speech hooks read them. Variables without that prefix are not visible to the React layer.
-
-### Precedence
-
-CLI flags always win. The resolution order for each speech value is:
-
-1. CLI flag (`--deepgram-key`, `--openai-key`, `--api-url`, `--speech-mode`)
-2. `.env` variable or localStorage value
-3. Bundle `speechConfig` metadata
-4. Hook default
-
-If speech looks half-configured, check both the `.env` file and the CLI flags before debugging the runtime layer.
-
-### The file is gitignored
-
-`src-tauri/.env` is listed in the workspace `.gitignore`. Do not add it to version control. Use `src-tauri/.env.example` as the committed template.
+Leave the microphone off for the first display check. Local expression control needs no speech account. For voice input, use the settings documented by the installed app. Keep credentials out of shared builds and project files. A face responding to an expression does not establish that its audio provider works.
 
 ## The Smallest Useful Operator Checklist
 
@@ -233,7 +161,7 @@ Use this checklist when you want one compact pass/fail loop instead of rereading
 | pre-flight | start the app with `pnpm run dev:vizij-standalone` or `pnpm --filter vizij-standalone dev -- -- --glb /path/to/avatar.glb --fullscreen` | desktop window opens and stays up | process fails early or the port is already in use |
 | pre-flight | load one face | the face becomes visible or the app leaves `No model loaded` | file picker returns but the app stays empty or enters an error state |
 | pre-flight | confirm endpoint identity | the app reports the local control port and the default route is still `ws://127.0.0.1:9000` unless you changed `--port` | you are guessing the port or the app still looks like it is starting |
-| post-flight | prove one operator control path | built-in web control panel connects (from same host or phone/LAN at `http://<machine-ip>:9000`) and the face changes visibly | the client connects but no visible change reaches the face |
+| post-flight | prove one operator control path | same-host client drives a visible expression on the preview | the client connects but no visible change reaches the face |
 | post-flight | prove recoverability | reset returns the face toward its defaults and the endpoint stays healthy | the face stays stuck or recovery leaves the endpoint in an unclear state |
 
 ## Fast Recovery If It Fails
@@ -261,7 +189,7 @@ Use these when you need the current implementation truth:
 
 1. `vizij-web/apps/vizij-standalone/README.md`
 2. `vizij-web/apps/vizij-standalone/src/App.tsx`
-3. `vizij-web/apps/vizij-standalone/src/hooks/useWebSocketSync.ts`
+3. `vizij-web/apps/vizij-standalone/src/face.ts`
 4. `vizij-web/apps/vizij-standalone/src-tauri/src/lib.rs`
 5. `vizij-web/apps/vizij-standalone/src/hooks/aroraWsProtocol.ts` (app-local protocol types; formerly `@vizij/arora-types`)
 
