@@ -2,7 +2,9 @@
 
 import { execFileSync } from "node:child_process";
 
-const repoRoot = "/home/chris/Code/Semio/vizij_ws/vizij-docs";
+import { fileURLToPath } from "node:url";
+
+const repoRoot = fileURLToPath(new URL("../", import.meta.url));
 const scope = [
   `${repoRoot}/current_documentation`,
   `${repoRoot}/backlog`,
