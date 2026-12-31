@@ -1,9 +1,11 @@
 <!-- tags: family=guidebook; type=guidebook-module; editorial_status=completed; publication_status=live; topics=guidebook,deploy,operator,standalone -->
 
-> **Last updated:** 2026-10-23
+> **Last updated:** 2026-12-30
 > **Purpose:** explain what a deployed Vizij runtime consists of and how an operator actually interacts with it
 
 # Operator and Deployment Model
+
+> [Check your host](../support/troubleshooting-matrix.md#choose-a-compatible-host) before following this route. The remote panel, deployment slot and `set_slot_values` examples apply only to versions providing them. Native `vizij` and the browser page have separate controls.
 
 ## Guidebook Context
 

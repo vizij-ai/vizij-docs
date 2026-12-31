@@ -1,6 +1,6 @@
 <!-- tags: family=reference; type=architecture; topics=architecture,repo-map,contracts,deployment -->
 > **Audience:** Contributors who need the current cross-repo technical map
-> **Last updated:** 2026-10-29
+> **Last updated:** 2026-12-30
 
 # Vizij Cross-Repo Technical Architecture
 
@@ -101,7 +101,9 @@ The platform contract still centers on Rust-defined runtime data and wasm packag
 
 ### Protocol and bridge surfaces
 
-A face the native `vizij` binary shows reaches clients outside it through the Arora bridges composed into that device: the published arora-sdk crates (`arora-bridge-ws`, `arora-bridge-ros2`) and the Semio Studio bridge client (`arora-studio-bridge-client`, from semio-ai/studio-bridge, through arora's `studio-bridge` feature). A bridge carries a device's keys as they are, and a client writes only the keys the device lists as writable. A face in a browser page has no bridge: the page drives it through `@vizij/runtime`. The Tauri shell of `vizij-standalone` composes the same kinds of bridge into a device of its own, which no face shows. Value serde crosses JS boundaries through `@vizij/value-json`.
+A face the native `vizij` binary shows reaches clients outside it through the Arora bridges composed into that device: the published arora-sdk crates (`arora-bridge-ws`, `arora-bridge-ros2`) and the Semio Studio bridge client (`arora-studio-bridge-client`, from semio-ai/studio-bridge, through arora's `studio-bridge` feature). A bridge carries a device's keys as they are, and a client writes only the keys the device lists as writable. A face in a browser page has no bridge: the page drives it through `@vizij/runtime`. On web main at `63980434`, the Tauri shell of `vizij-standalone` composes the same kinds of bridge into a device of its own, which no face shows. Value serde crosses JS boundaries through `@vizij/value-json`.
+
+The unreleased desktop preview retains both runtimes. The shell sends the latest mapped expression, gaze, caption and viseme state over IPC to the active page. The page owns its rig, programs and animation players. Local playback works without a connected controller. See [host checks](guidebook/support/troubleshooting-matrix.md#choose-a-compatible-host).
 
 ### Apps
 
@@ -122,7 +124,7 @@ The current deployment architecture is intentionally broader than a single app s
 
 - **Browser deployments** run the face apps on `@vizij/runtime`: one canvas per page, each face a device of its own drawn over its slot.
 - **The `vizij` desktop binary** shows one face in a window, with the local WebSocket bridge and its control panel, `--ros2`, and `--studio`. vizij-rs releases it as `vizij-v<version>`, with a binary and an installer per desktop OS.
-- **`vizij-standalone`** wraps the face page in a Tauri shell, beside a device of its own that the page does not render, and is the current Android build. Deleting it waits on the `vizij` Android app; the [Bevy plan](../active_projects/runtime/bevy_everywhere/bevy_everywhere-plan.md) tracks both.
+- On web main, **`vizij-standalone`** wraps the face page in a Tauri shell, beside a device of its own that the page does not render, and is the current Android build. Deleting it waits on the `vizij` Android app; the [Bevy plan](../active_projects/runtime/bevy_everywhere/bevy_everywhere-plan.md) tracks both.
 - **Operator/control architecture** spans the `vizij` binary's bridges above and `@vizij/value-json` for value serde.
 - **Authoring-to-runtime export flows** connect `vizij-authoring` outputs to runtime/player/deployment surfaces rather than stopping at an isolated editor boundary.
 - **Many faces per page** is the default: each face is a device of its own with its keys under its rig prefix, and the page's one canvas draws them all (`vizij-showcase` shows five).

@@ -1,9 +1,11 @@
 <!-- tags: family=guidebook; type=guidebook-module; editorial_status=completed; publication_status=live; topics=guidebook,deploy,standalone,operator -->
 
-> **Last updated:** 2026-03-31
+> **Last updated:** 2026-12-30
 > **Purpose:** deliver the cleanest first deployment endpoint in the guidebook route
 
 # Easiest Standalone Deployment
+
+> [Check your host](../support/troubleshooting-matrix.md#choose-a-compatible-host) before following this route. The remote panel, deployment slot and `set_slot_values` examples apply only to versions providing them. Native `vizij` and the browser page have separate controls.
 
 ## Guidebook Context
 
@@ -40,7 +42,7 @@ Before you run the standalone path, confirm these assumptions:
 3. you have one known-good bundled GLB available if you do not want to rely on the file picker,
 4. if you plan to launch fullscreen on a specific monitor, you can inspect displays first from the app-local README.
 
-If the desktop shell itself does not start, stop here and use [vizij-web/apps/vizij-standalone/README.md](vizij-web/apps/vizij-standalone/README.md) as the implementation authority before debugging runtime behavior.
+If the desktop shell itself does not start, stop here and use [vizij-web/apps/vizij-standalone/README.md](https://github.com/vizij-ai/vizij-web/blob/639804347a960d2afd521ec1b7a5b25b98852832/apps/vizij-standalone/README.md#run) as the implementation authority before debugging runtime behavior.
 
 ## What This First Deployment Must Prove
 
@@ -94,7 +96,7 @@ Example CLI form from the app README:
 pnpm --filter vizij-standalone dev -- -- --glb /path/to/avatar.glb --fullscreen
 ```
 
-For the full list of CLI options — display selection, port override, web control panel toggle, speech flags, and ROS2 surface options — see the [vizij-standalone README](vizij-web/apps/vizij-standalone/README.md#cli).
+For the full list of CLI options — display selection, port override, web control panel toggle, speech flags, and ROS2 surface options — see the [vizij-standalone README](https://github.com/vizij-ai/vizij-web/blob/639804347a960d2afd521ec1b7a5b25b98852832/apps/vizij-standalone/README.md#run).
 
 Expected result:
 

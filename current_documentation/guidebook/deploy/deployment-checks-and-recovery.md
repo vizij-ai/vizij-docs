@@ -1,9 +1,11 @@
 <!-- tags: family=guidebook; type=guidebook-module; editorial_status=completed; publication_status=planned; topics=guidebook,deploy,validation,recovery,standalone -->
 
-> **Last updated:** 2026-10-23
+> **Last updated:** 2026-12-30
 > **Purpose:** define the first deployment readiness loop and the fastest recovery path for the standalone endpoint
 
 # Deployment Checks and Recovery
+
+> [Check your host](../support/troubleshooting-matrix.md#choose-a-compatible-host) before following this route. The remote panel, deployment slot and `set_slot_values` examples apply only to versions providing them. Native `vizij` and the browser page have separate controls.
 
 ## Guidebook Context
 

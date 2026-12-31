@@ -1,7 +1,7 @@
 # Vizij Runtime Program Summary
 <!-- tags: family=project; type=summary; project_status=tracking; topics=runtime,wasm,standalone,protocol -->
 
-> **Last updated:** 2026-11-04
+> **Last updated:** 2026-12-30
 
 ## Goals
 
@@ -16,6 +16,8 @@ Detailed implementation truth still lives in:
 - `vizij-rs/README.md` and crate README files
 - `vizij-rs/ROADMAP.md` for repo-local engineering backlog notes
 - [`standalone_ws-plan.md`](standalone_ws/standalone_ws-plan.md) for the current standalone/protocol extraction track
+
+The independent desktop preview connects the shell’s mapped inputs to its displayed face. See [Known issues](../../current_documentation/KNOWN_ISSUES.md) for the distinction between the preview and existing distributions. Android replacement and shared scene integration remain separate.
 
 ## Document Families
 

@@ -1,6 +1,6 @@
 <!-- tags: family=guidebook; type=guidebook-module; editorial_status=completed; publication_status=planned; topics=guidebook,support,troubleshooting,matrix -->
 
-> **Last updated:** 2026-10-23
+> **Last updated:** 2026-12-30
 > **Purpose:** collect the common route-level failure patterns and the fastest guidebook-aligned recovery paths
 
 # Troubleshooting Matrix
@@ -27,6 +27,24 @@ The artifact here is the route-level recovery model: symptom recognition, likely
 ## What You Need
 
 This page works best after [Validation Checkpoints](validation-checkpoints.md), because troubleshooting is easier once the expected healthy state is clear.
+
+## Choose a compatible host
+
+Keep the original GLB, companion rigs, programs, app version and lockfile together. Test on a copy. Reopen the copy in a fresh session and compare a pose, a running animation, startup behavior and speech settings before relying on it. You can keep using your original host and files. No intermediate conversion is required.
+
+- **Supported** means a named host and dependency set has passed the checks for your workflow. A latest package tag alone gives no such guarantee.
+- **Previous** means a working earlier combination you can return to. Keep runtime 9.2 with its matching wrappers. The render 3.1.1 and runtime-react 1.0.3 ranges exclude runtime 11. For a direct runtime 11 application, follow the README for that package version.
+- **Preview** means a candidate you can evaluate separately. Keep preview exports separate from work you depend on. The desktop display changes described here are unreleased.
+
+| Host | How to check control |
+|---|---|
+| Native `vizij` | Inspect the device's writable inputs. Use a listed rig path or the mapped ROS4HRI keys when enabled. The `--no-ros4hri` option disables that mapping. |
+| Browser | Open a local face and use its page controls or runtime API. Local playback needs no remote controller. |
+| Tauri standalone | The shell has its own device. On web main at `63980434`, a successful port write can leave the page unchanged. The desktop preview forwards mapped ROS4HRI inputs to the active page. Its WebSocket defaults to port 9000 and accepts `--port` to override it. |
+
+With an expression mapping, request neutral, then happy with explicit arousal 1, then neutral. Watch the mouth and eyes. A successful reply alone cannot confirm movement. If nothing changes, check the face's actual control paths in Authoring and pause any program driving the same targets. Use the preview's matching Hugo or Quori controls only when offered. This choice lasts for the session. If the rig is incomplete, locate the original companion files or return to the previous host.
+
+Older deployment examples using `set_slot_values` only apply to applications that expose that operation. Do not infer a writable deployment slot from a port number.
 
 ## Matrix
 
