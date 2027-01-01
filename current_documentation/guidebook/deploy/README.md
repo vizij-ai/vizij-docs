@@ -1,9 +1,11 @@
 <!-- tags: family=guidebook; type=guidebook-bucket; editorial_status=completed; publication_status=planned; topics=guidebook,deploy,standalone,hardware -->
 
-> **Last updated:** 2026-09-10
+> **Last updated:** 2026-12-30
 > **Purpose:** frame deployment as the real destination of the guidebook journey
 
 # Deploy
+
+> [Check your host](../support/troubleshooting-matrix.md#choose-a-compatible-host) before following this route. The remote panel, deployment slot and `set_slot_values` examples apply only to versions providing them. Native `vizij` and the browser page have separate controls.
 
 `Deploy` is the final bucket.
 

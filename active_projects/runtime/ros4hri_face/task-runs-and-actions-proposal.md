@@ -1,3 +1,7 @@
+<!-- tags: family=project; type=proposal; project_status=completed; topics=runtime,ros4hri -->
+
+> **Last updated:** 2026-12-30
+
 # Task Runs & ROS 2 Actions on Arora — proposal
 
 Status: **implemented end to end.** The A layer (engine execution) is on

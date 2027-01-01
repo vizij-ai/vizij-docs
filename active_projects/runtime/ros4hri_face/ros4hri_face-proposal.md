@@ -1,3 +1,7 @@
+<!-- tags: family=project; type=proposal; project_status=proposal; topics=runtime,ros4hri -->
+
+> **Last updated:** 2026-12-30
+
 # ROS4HRI face — Vizij as a ROS4HRI-compliant robot face renderer
 
 Status: proposal, kickoff 2026-07-24. Linear project: [ROS4HRI Integration](https://linear.app/semio-ai/project/0f74f451-cea7-4bef-be6c-7741cd31c6c8).
@@ -108,7 +112,7 @@ Three tracks; A and B are independent until C.
 
 - B1. ✅ `vizij-bundle` CLI + sidecar extraction for the reference face (quori); deterministic pack.
 - B2. ✅ `standard/ros4hri` schema JSON + adaptation graph for quori (expressions → poses, valence/arousal blend, gaze mapping, blink idle already present); headless golden tests.
-- B3. ✅ Lipsync: the `say` and `play_viseme` skills drive the face's visemes, and the ROS4HRI viseme stream plays through `play_viseme` (decision 15). Design: [task-runs-and-actions-proposal.md §6](task-runs-and-actions-proposal.md#6-worked-example--say-a-streaming-task-run).
+- B3. ✅ Lipsync: the `say` and `play_viseme` skills drive the face's visemes, and the ROS4HRI viseme stream plays through `play_viseme` (decision 15). Design: [task-runs-and-actions-proposal.md §6](task-runs-and-actions-proposal.md).
 - B4. Captions rendering (8-word chunks, per-speaker colors) as a Vizij overlay.
 - B5. ✅ LookAt behavior fragment (track/reset/glance/random) over the gaze channels, spawned by `/skill/look_at`.
 - B6. ✅ Video-out: the native `vizij` renders the face, headless included, and publishes it on `/robot_face/image_raw` and `/robot_face/image_raw/compressed` through A4's image endpoints.

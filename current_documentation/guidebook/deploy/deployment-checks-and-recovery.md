@@ -1,9 +1,11 @@
 <!-- tags: family=guidebook; type=guidebook-module; editorial_status=completed; publication_status=planned; topics=guidebook,deploy,validation,recovery,standalone -->
 
-> **Last updated:** 2026-10-23
+> **Last updated:** 2026-12-30
 > **Purpose:** define the first deployment readiness loop and the fastest recovery path for the standalone endpoint
 
 # Deployment Checks and Recovery
+
+> [Check your host](../support/troubleshooting-matrix.md#choose-a-compatible-host) before following this route. The remote panel, deployment slot and `set_slot_values` examples apply only to versions providing them. Native `vizij` and the browser page have separate controls.
 
 ## Guidebook Context
 
@@ -117,6 +119,10 @@ This page stays at the local first endpoint. It does not cover network exposure 
 
 ## Path Certainty Rule
 
+**Desktop preview** — Use the [mapped expression check](easiest-standalone-deployment.md#4-prove-that-operator-control-reaches-the-face). Request Happy and then neutral. Check the visible change both times and reconnect. Verify the local buttons still work. On web main at `63980434`, port writes cannot drive the page. Use native `vizij` for the displayed face's writable keys.
+
+**Earlier slot-based hosts** — The following slot discovery, write and reset examples and their recovery steps apply only when the endpoint exposes those operations. Skip them on the mapped preview.
+
 Treat these as different evidence, not as interchangeable strings:
 
 | String type | Example | Use it for |
@@ -151,7 +157,7 @@ If the loaded face exposes standard gaze slots, a healthy response may return en
 1. `standard/vizij/left_eye/pos/x`,
 2. `standard/vizij/left_eye/pos/y`.
 
-This matters because the standalone app writes incoming values to `rig/{faceId}/{slot}` internally. If slot discovery fails or the slot is wrong, the deployment is not operational yet even if the face is visible.
+In these older versions the standalone app writes incoming values to `rig/{faceId}/{slot}` internally. If slot discovery fails or the slot is wrong, the deployment is not operational yet even if the face is visible.
 
 ### 5. Confirm one successful control write
 
@@ -367,7 +373,7 @@ Use these when you need the current implementation truth:
 
 1. `vizij-web/apps/vizij-standalone/README.md`
 2. `vizij-web/apps/vizij-standalone/src/App.tsx`
-3. `vizij-web/apps/vizij-standalone/src/hooks/useWebSocketSync.ts`
+3. `vizij-web/apps/vizij-standalone/src/face.ts`
 4. `vizij-web/apps/vizij-standalone/src-tauri/src/lib.rs`
 5. `vizij-web/apps/vizij-standalone/src-tauri/src/connection_manager.rs`
 6. `vizij-web/apps/vizij-standalone/src/hooks/aroraWsProtocol.ts` (app-local protocol types; formerly `@vizij/arora-types`)

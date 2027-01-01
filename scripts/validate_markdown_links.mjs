@@ -3,7 +3,9 @@
 import fs from "node:fs";
 import path from "node:path";
 
-const repoRoot = "/home/chris/Code/Semio/vizij_ws/vizij-docs";
+import { fileURLToPath } from "node:url";
+
+const repoRoot = fileURLToPath(new URL("../", import.meta.url));
 const scopeRoots = [
   path.join(repoRoot, "README.md"),
   path.join(repoRoot, "AGENTS.md"),
